@@ -1,25 +1,27 @@
-const express = require("express")
+ const unknownServer= require("express")
 
-const app = express();
+ const server = unknownServer()
 
-app.get("/orders",(req,res,next)=>{
-    res.send("Here is the list of all orders.")
-})
-app.post("/orders",(req,res,next)=>{
-    res.send("A new order has been created.")
-})
+ server.get("/products",(req,res)=>{
+   res.send("Here is the list of all products.")
+ })
+ server.post("/products",(req,res)=>{
+    res.send("A new product has been added.")
+    
+ })
+ server.get("/categories",(req,res)=>{
+     res.send("Here is the list of all categories.")
+ })
+ server.post("/categories",(req,res)=>{
+     res.send("A new category has been created.")
+ })
 
-app.get("/users",(req,res,next)=>{
-    res.send("Here is the list of all users.")
-})
+  server.use( (req,res)=>{
+    res.status(404)
+    res.send(`<h1>Page Not Found</h1>`)
+}) 
 
-app.post("/users",(req,res,next)=>{
-    res.send("A new user has been added.")
-})
-
- 
-
-let port = 3000
-app.listen(port,()=>{
-    console.log(`Server is running on http://localhost:${port}`)
-})
+let port = 4000;
+ server.listen(port,()=>{
+    console.log(`the surver is running at http://localhost:${port}`)
+ })
